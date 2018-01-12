@@ -37,6 +37,7 @@ Examples:
   <property value="${org.employeeCount}" name="employeeCount"></property>
 </bean>
 ```
+_**<div align="center">Example XML Configuration.  Verbose, clear, unified</div>**_
 
 ```java
 package com.spring.myproject.domain;
@@ -51,3 +52,4 @@ public class Organization {
   private int employeeCount;
 }
 ```
+_**Example Annotation Configuration.  Small, succinct, colocated**_
