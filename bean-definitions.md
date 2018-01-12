@@ -14,11 +14,12 @@ The default bean definition language is XML.
 
 ## C Namespacing
 
-XML is nice to work with when you are defining beans, but sometimes you will work with C namespaces as well.  They are enabled in the XML bean declaration file.
+XML is nice to work with when you are defining beans, but sometimes you will work with C namespaces as well.  They are enabled in the XML bean declaration file.  Adding a reference involves using `c:<identifier>-ref="<bean id>"`.
 
 ```xml
 <bean id="myorg" class="com.spring.domain.Organization" 
   c:companyName="BMW" 
   c:yearOfIncorporation="1930"
+  c:address-ref="address"
 />
 ```
