@@ -12,9 +12,9 @@ The default bean definition language is XML.
 </bean>
 ```
 
-## C Namespacing
+## C Namespacing (inline constructor)
 
-XML is nice to work with when you are defining beans, but sometimes you will work with C namespaces as well.  They are enabled in the XML bean declaration file.  
+XML is nice to work with when you are defining beans, but sometimes you will work with C namespaces as well.  They are enabled in the XML bean declaration file.  You have to enable C namespacing in the XML bean declaration file, most easily by adding it through the Eclipse editor's 'Namespaces' tab window.
 
 Adding a reference involves using `c:<identifier>-ref="<bean id>"`.
 
@@ -25,3 +25,16 @@ Adding a reference involves using `c:<identifier>-ref="<bean id>"`.
   c:address-ref="address"
 />
 ```
+
+## P Namespace (inline properties)
+
+Just as the C namespace allowed inline attributes for constructors, P namespace allows bean attributes (setters) instead of nested attributes.  Also like the C namespace, you have to enable P namespacing in the XML bean declaration file via the Eclipse editor's 'Namespaces' tab window.
+
+```xml
+<bean id="myorg" class="com.lab49.springdemo.domain.Organization"
+  p:companyName="BMW" 
+  p:yearOfIncorporation="1930"
+  p:address-ref="address" 
+/>
+```
+
