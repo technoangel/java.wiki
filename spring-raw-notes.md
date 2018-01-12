@@ -56,3 +56,14 @@ mapper.writeValue(newState, value);  // writes JSON serialization of MyValue ins
 
 MyValue older = mapper.readValue(new File("my-older-stuff.json"), MyValue.class);
 ```
+
+## @Controller
+
+@Controller is a @Component and is used on a class for autodetection that the class will handle some Spring web requests.  Typically used in combination with @RequestMapping annoations on some of the class methods to identify which requests will be handled.
+
+```java
+@Controller
+public class MyProjectController implements ProjectApi {
+  ...
+}
+```
