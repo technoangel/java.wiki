@@ -8,5 +8,5 @@
 [[Bean Scopes|bean scopes]]  
 [[Bean Factories|bean factories]]  
 [[Bean Definitions|bean definitions]]  
-
+[[Spring Configuration|spring configuration]]  
 
