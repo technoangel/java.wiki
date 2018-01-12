@@ -1,3 +1,19 @@
+# Raw Notes
+
+This is a summary of the things I didn't understand by running a Swagger Spring Server Stub command in *nix and referring to the main, the controller, and the model.
+
+```
+swagger-codegen generate -i server/swagger-contract.yml -l spring -o springboot-endpoints
+```
+
+and following with
+
+```
+java -jar target/swagger-spring-1.0.0.jar
+```
+
+
+
 ## @SpringBootApplication 
 
 @SpringBootApplication is a macro for @Configuration, @EnableAutoConfiguration, and @ComponentScan.  It was rolled up because of how common these three annotations were used in Spring applications.
