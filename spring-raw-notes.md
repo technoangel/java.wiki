@@ -187,3 +187,24 @@ This is a Swagger annotation that identifies how return codes are processed.  Th
         @ApiResponse(code = 404, message = "Bad request - no system can respond.", response = ErrorResponse.class),
         @ApiResponse(code = 200, message = "Error", response = ErrorResponse.class) })
 ```
+
+### @ApiModelProperty
+
+@ApiModelProperty is a Swagger annotation that details the parameters of a model, just as permissible values or details about the property.
+
+```java
+@ApiModelProperty(value = "pet status in the store", allowableValues = "available,pending,sold")
+public String getStatus() {
+  return status;
+}
+```
+
+### @JsonProperty
+
+@JsonProperty is a Spring annotation to declare the key for the assocated property value if serialized into JSON.
+
+```java
+@JsonProperty("Msg")
+private String message = null;  // would produce { Msg: null } in JSON
+```
+
