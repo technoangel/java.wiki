@@ -52,4 +52,4 @@ public class Organization {
   private int employeeCount;
 }
 ```
-_**Example Annotation Configuration.  Small, succinct, colocated**_
+_**<div align="center">Example Annotation Configuration.  Small, succinct, colocated</div>**_
