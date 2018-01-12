@@ -1,3 +1,7 @@
+# Spring Inversion of Control (IoC)
+
+> Spring is a way to architect your application.  It is not necessarily a web application.
+
 ## Container definition types
 
 FileSystemXMLApplicationContext lets you define an XML file anywhere to configure the application.
