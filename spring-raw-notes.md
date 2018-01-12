@@ -141,3 +141,49 @@ static class AppointmentForm {
   private Date date;
 }
 ```
+
+### @RequestParam and @PathVariable
+
+This is also a Spring annotation and not a Swagger one.  This says to pull the parameter out of the request body (as opposed to the path).  The @PathVariable is part of the URI and not optional (if it were optional, it would change the URI and be handled by a different request mapper).
+
+```java
+@RequestMapping(value="/user/{userId}/invoices", method = RequestMethod.GET)
+public List<Invoice> listUsersInvoices(
+  @PathVariable("userId") int user,
+  @RequestParam(value = "date", required = false) Date dateOrNull) {
+  ...
+}
+```
+
+### @Api
+
+This is a Swagger annotation that identifies the request mapping *and* helps Swagger scan for controller/action operations in the application.  It has arguments for #value and #description
+
+```java
+@Api(value = "endpoint", description = "the endpoint API")
+```
+
+### @ApiOperation
+
+@ApiOperation is the Swagger annotation for marking up a particular action in an @Api-identified controller (or controller interface).  @ApiOperation includes a brief description (value), a long description (notes), the return type (response), and the wrapper type (responseContainer) if a collection of the return type is what is required (like a blind, indexing GET request).
+
+```java
+@ApiOperation(value = "Finds Pets by status",
+    notes = "Multiple status values can be provided with comma seperated strings",
+    response = Pet.class,
+    responseContainer = "List")
+ public Response findPetsByStatus(...) { ... }
+```
+
+### @ApiResponses, @ApiResponse
+
+This is a Swagger annotation that identifies how return codes are processed.  The list (@ApiResponses) is a collection of each return code and expected response type.
+
+```java
+@ApiResponses(value = { 
+        @ApiResponse(code = 200, message = "Success", response = EndpointResponse.class),
+        @ApiResponse(code = 400, message = "Bad request - missing parameters.", response = ErrorResponse.class),
+        @ApiResponse(code = 401, message = "Authorization information is missing or invalid.", response = ErrorResponse.class),
+        @ApiResponse(code = 404, message = "Bad request - no system can respond.", response = ErrorResponse.class),
+        @ApiResponse(code = 200, message = "Error", response = ErrorResponse.class) })
+```
