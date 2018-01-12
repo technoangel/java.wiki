@@ -67,3 +67,77 @@ public class MyProjectController implements ProjectApi {
   ...
 }
 ```
+
+## LoggerFactory.getLogger(className)
+
+This creates or appends a new logger to the project registered with the class given in the argument.
+
+```java
+public class MyProject {
+  private static final Logger log = LoggerFactory.getLogger(MyProject.name);
+}
+```
+
+## HttpServletRequest
+
+When a request is handled by the DispatcherServlet and handed off to the correct controller, the request information is put into a HttpServletRequest object.  This object should be passed into the controller constructor.
+
+```java
+@Controller
+public class MyProjectController {
+  HttpServletRequest request;
+  @Autowired
+  public MyProjectController(HttpServletRequest request) {
+    this.request = request;
+  }
+}
+```
+
+## ResponseEntity<ResponseType>
+
+Literally, this is an extention of HttpEntity with an added HttpStatus, but that's not really useful.  It is the return type for a @Controller method
+
+```java
+@Controller
+public class MyProjectController {
+  ...
+  @RequestMapping("/handle")
+  public ResponseEntity<String> handle() {
+    HttpHeaders responseHeaders = new HttpHeaders();
+    responseHeaders.set("MyResponseHeader", "MyValue");
+    return new ResponseEntity<String>("Hello World", responseHeaders, HttpStatus.CREATED);
+  }
+}
+```
+
+## Swagger Annotations
+
+Example Swagger RequestMapping method (for reference):
+
+```java
+public ResponseEntity<String> endpoint(@NotNull @ApiParam(value = "value description", required = true) @Valid @RequestParam(value = "id", required = true) String identity)
+```
+
+### @ApiParam
+
+This is a description of the parameter ("Narrating the parameter") and also describes whether it is mandatory.
+
+### @NotNull
+
+This is a description/validation of the parameter that the parameter cannot have a null value.
+
+### @Valid
+
+This is not a Swagger annotation, but a Spring one.  This makes sure the object being passed in are valid.  Here is a more illustrative example:
+
+```java
+@RequestMapping(value = "/appointments", method = RequestMethod.POST)
+public String add(@Valid AppointmentForm form, BindingResult result) {
+  ...
+}
+
+static class AppointmentForm {
+  @NotNull @Future
+  private Date date;
+}
+```
