@@ -23,3 +23,5 @@ public class WelcomeController {
   private GenericWelcomeService welcomeService;
 }
 ```
+
+Autowiring is not necessary anymore if a bean implements a single constructor.  It is implied that it would use Autowiring to populate its dependencies.  If there are more than one constructor, you can use @Autowire to declare your argument-accepting constructors, but they need to have it if you are planning to use annotations to populate the instance.
