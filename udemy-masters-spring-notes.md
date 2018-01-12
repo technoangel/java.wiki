@@ -2,6 +2,10 @@
 
 I will break things out as they get too verbose, to keep this topical.
 
+> My Question is...Rails doesn't need this much config.  I know Rails does a lot for you, but how to conceptually map the same application between the two languages and infrastructures is tough to conjure.
+
+
+
 [[Spring Terminology|spring terminology]]  
 
 ## Maven
@@ -36,5 +40,5 @@ Namespacing things is important.  Try to namespace by functional component.
 
 To set anything more complex than a primitive type, you must create a bean of the class (instantiate) and then place that instance in the higher-level instance.
 
-> My Question is...Rails doesn't need this much config.  I know Rails does a lot for you, but how to conceptually map the same application between the two languages and infrastructures is tough to conjure.
+
 
