@@ -34,3 +34,7 @@ public class WelcomeController {
 }
 ```
 
+## ViewResolvers
+
+ViewResolvers are how a 'view' is 'resolved', i.e. how Spring know what view to use when the controller's action is completed.  By default the controller will use the InternalResourceViewResolver to determine what view is to be rendered.
+
