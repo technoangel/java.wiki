@@ -75,4 +75,28 @@ To inject a HTTP request-scoped bean (or session-scoped bean) into another bean,
 
 The easiest way to explain this is when you have a request scope, all values are initialized and no state is being retained.  The session scope is not re-initialized (within the user experience) and the state is retained.
 
+## Bean Factories
 
+### Static Factory Methods
+
+Static factory methods are used to create a bean using business logic as well as arguments.  This is a well-documented design pattern around private constructors.
+
+```java
+public class Organization {
+	
+  private String companyName;
+  private int yearOfIncorporation;
+	
+  private Organization(String companyName, int yearOfIncorporation) {
+    this.companyName = companyName;
+    this.yearOfIncorporation = yearOfIncorporation;
+  }
+	
+  public static Organization createInstance(String companyName, int yearOfIncorporation) {
+    System.out.println("Invoking static factory method");
+    return new Organization(companyName, yearOfIncorporation);
+  }
+  ...
+}
+
+```
