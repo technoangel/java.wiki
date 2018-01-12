@@ -1,4 +1,4 @@
-[[Recent Raw Notes|spring raw notes]]  
+[[Recent Raw Notes|Spring Boot with Swagger Generated Code Raw Notes]]  
 [[Basic keywords|basic keywords]]  
 [[Annotations|spring annotations]]  
 [[Concepts|spring concepts]]  
