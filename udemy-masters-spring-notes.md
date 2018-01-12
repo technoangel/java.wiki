@@ -13,7 +13,6 @@ I will break things out as they get too verbose, to keep this topical.
 We use Maven for our builds because it seems to be how everyone does it.  Maven is a build tool that uses the POM.XML file to identify all project information including plugins and dependencies.
 
 [[Basic Spring Inversion of Control|spring ioc]]  
-
-
+[[Basic Spring Web Applications|spring basic web apps]]  
 
 
