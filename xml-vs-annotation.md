@@ -27,3 +27,27 @@
 ### Cons
 * Error-prone
 * No type validation
+
+Examples:
+
+```xml
+<bean id="myorg" class="com.spring.myproject.domain.Organization">
+  <constructor-arg value="${org.companyName}" name="companyName"></constructor-arg>
+  <constructor-arg value="${org.year}" name="year"></constructor-arg>
+  <property value="${org.employeeCount}" name="employeeCount"></property>
+</bean>
+```
+
+```java
+package com.spring.myproject.domain;
+
+@Component
+public class Organization {
+  @Value("${nameOfCompany}")
+  private String companyName;
+  @Value("#{startUpYear}")
+  private int year;
+  @Value("${empCount:22222}")
+  private int employeeCount;
+}
+```
