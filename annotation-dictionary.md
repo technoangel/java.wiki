@@ -12,7 +12,7 @@
 
 @ComponentScan (or the web.xml tag `<context:component-scan>` will scan a package for appropriate annotations (like @Controller) and wire up the beans automatically based on the scan.
 
-<context:annotation-config> activates the annotations of the beans, which is already registered in the application context.  It doesn't mind or care how the beans are originally registered, whether by component-scan or bean definition file description.  <context:component-scan> will do what <context:annotation-config> does **and** will register the bean with the container. 
+`<context:annotation-config>` activates the annotations of the beans, which is already registered in the application context.  It doesn't mind or care how the beans are originally registered, whether by component-scan or bean definition file description.  `<context:component-scan>` will do what `<context:annotation-config>` does **and** will register the bean with the container. 
 
 ```
 Better illustration:
