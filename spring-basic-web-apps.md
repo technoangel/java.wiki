@@ -7,4 +7,6 @@
 [[Spring Application Scanning|spring application scanning]]  
 [[Bean Scopes|bean scopes]]  
 [[Bean Factories|bean factories]]  
+[[Bean Definitions|bean definitions]]  
+
 
