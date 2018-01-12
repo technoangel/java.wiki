@@ -37,3 +37,16 @@ public class Organization {
 }
 
 ```
+
+### Instance Factory Method
+
+This manner of instantiation involves a dedicated class that will return the instance of the desired object.  This is just like Static Factory Methods (above) but it requires two classes.
+
+```java
+public class OrganizationFactory {
+  public void getInstance(String companyName, int yearOfIncorporation) {
+    System.out.println("Invoking instance factory method");
+    return new Organization(companyName, yearOfIncorporation);
+  }
+}
+```
