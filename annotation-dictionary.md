@@ -39,17 +39,4 @@ Autowiring is not necessary anymore if a bean implements a single constructor.  
 
 When you use Autowired you no longer need to declare getters and setters.
 
-## File-Based Configuration
-
-Properties are name/value pairs.  Properties are defined in a configuration file like "<something>.properties".  Beans can have their properties set by many methods, such as the file configuration method or by annotation.  The properties typically look like this:
-
-```text
-org.myValue=1234
-org.nameValue=Eric
-```
-
-#### src/main/resources
-
-> Spring will assume things like XXX.properties to be located in the src/main/resources directory.  This direction should not be included in the bean definition, and indeed will tell you the file cannot be found (because it will be looking for the directory starting IN the directory, which is incorrect).
-
 [[Configuration-based Annotations|configuration-based annotations]]
