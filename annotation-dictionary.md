@@ -41,6 +41,12 @@ When you use Autowired you no longer need to declare getters and setters.
 
 ## @Value
 
-Properties are name/value pairs.  You can read properties from a file (like a config file). 
+Properties are name/value pairs.  You can read properties from a file (like a config file).  Beans can have their properties set by many methods, such as the file method or by annotation.
+
+### src/main/resources
+
+> Spring will assume things like XXX.properties to be located in the src/main/resources directory.  This direction should not be included in the bean definition, and indeed will tell you the file cannot be found (because it will be looking for the directory starting IN the directory, which is incorrect).
+
+
 
  
