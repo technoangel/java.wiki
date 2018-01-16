@@ -41,4 +41,6 @@ When you use Autowired you no longer need to declare getters and setters.
 
 ## @Value
 
-Properties are name/value pairs.  You can read properties from a file (like a config file).  
+Properties are name/value pairs.  You can read properties from a file (like a config file). 
+
+ 
