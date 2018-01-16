@@ -170,6 +170,10 @@ public List<Invoice> listUsersInvoices(
 private String message = null;  // would produce { Msg: null } in JSON
 ```
 
+#### @NotNull
+
+This is a description/validation of the parameter that the parameter cannot have a null value.
+
 
 ### Swagger Annotations
 
@@ -182,10 +186,6 @@ public ResponseEntity<String> endpoint(@NotNull @ApiParam(value = "value descrip
 #### @ApiParam
 
 This is a description of the parameter ("Narrating the parameter") and also describes whether it is mandatory.
-
-#### @NotNull
-
-This is a description/validation of the parameter that the parameter cannot have a null value.
 
 #### @Api
 
