@@ -40,3 +40,4 @@ Autowiring is not necessary anymore if a bean implements a single constructor.  
 When you use Autowired you no longer need to declare getters and setters.
 
 [[Configuration-based Annotations|configuration-based annotations]]
+
