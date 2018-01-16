@@ -41,12 +41,37 @@ When you use Autowired you no longer need to declare getters and setters.
 
 ## @Value
 
-Properties are name/value pairs.  You can read properties from a file (like a config file).  Beans can have their properties set by many methods, such as the file method or by annotation.
+Properties are name/value pairs.  Properties are defined in a configuration file like "<something>.properties".  Beans can have their properties set by many methods, such as the file configuration method or by annotation.  The properties typically look like this:
 
-### src/main/resources
+```text
+org.myValue=1234
+org.nameValue=Eric
+```
+
+#### src/main/resources
 
 > Spring will assume things like XXX.properties to be located in the src/main/resources directory.  This direction should not be included in the bean definition, and indeed will tell you the file cannot be found (because it will be looking for the directory starting IN the directory, which is incorrect).
 
+### File-based properties
 
+This is where the properties are set in the bean definition XML file after reading in the properties file.  The XML setters typically look like this:
 
+```xml
+<bean id="org" class="com.technoangel.appdemo.Organization">
+  <constructor-arg value="${org.nameValue}" name="name"></constructor-arg>
+  <property value="${org.myValue}" name="people"></property>
+</bean>
+```
+
+### Annotation-based properties
+
+This is value set in the code.  By removing the property from the XML definition and including the @Value in the 
+code, the value gets picked up when the bean is instantiated.
+
+```java
+public class Org {
+  @Value("${org.nameValue}")
+  String nameValue;
+}
+```
  
