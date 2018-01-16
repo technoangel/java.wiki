@@ -126,23 +126,13 @@ public class MyProjectController {
 }
 ```
 
-## Swagger Annotations
+## Annotations
 
-Example Swagger RequestMapping method (for reference):
+Two flavors: Spring Annotations that instruct on the creation and wiring of the application, and Swagger annotations that instruct about the nature of the expected API handshaking.
 
-```java
-public ResponseEntity<String> endpoint(@NotNull @ApiParam(value = "value description", required = true) @Valid @RequestParam(value = "id", required = true) String identity)
-```
+### Spring Annotations
 
-### @ApiParam
-
-This is a description of the parameter ("Narrating the parameter") and also describes whether it is mandatory.
-
-### @NotNull
-
-This is a description/validation of the parameter that the parameter cannot have a null value.
-
-### @Valid
+#### @Valid
 
 This is not a Swagger annotation, but a Spring one.  This makes sure the object being passed in are valid.  Here is a more illustrative example:
 
@@ -158,7 +148,7 @@ static class AppointmentForm {
 }
 ```
 
-### @RequestParam and @PathVariable
+#### @RequestParam and @PathVariable
 
 This is also a Spring annotation and not a Swagger one.  This says to pull the parameter out of the request body (as opposed to the path).  The @PathVariable is part of the URI and not optional (if it were optional, it would change the URI and be handled by a different request mapper).
 
@@ -171,7 +161,33 @@ public List<Invoice> listUsersInvoices(
 }
 ```
 
-### @Api
+#### @JsonProperty
+
+@JsonProperty is a Spring annotation to declare the key for the assocated property value if serialized into JSON.
+
+```java
+@JsonProperty("Msg")
+private String message = null;  // would produce { Msg: null } in JSON
+```
+
+
+### Swagger Annotations
+
+Example Swagger RequestMapping method (for reference):
+
+```java
+public ResponseEntity<String> endpoint(@NotNull @ApiParam(value = "value description", required = true) @Valid @RequestParam(value = "id", required = true) String identity)
+```
+
+#### @ApiParam
+
+This is a description of the parameter ("Narrating the parameter") and also describes whether it is mandatory.
+
+#### @NotNull
+
+This is a description/validation of the parameter that the parameter cannot have a null value.
+
+#### @Api
 
 This is a Swagger annotation that identifies the request mapping *and* helps Swagger scan for controller/action operations in the application.  It has arguments for #value and #description
 
@@ -179,7 +195,7 @@ This is a Swagger annotation that identifies the request mapping *and* helps Swa
 @Api(value = "endpoint", description = "the endpoint API")
 ```
 
-### @ApiOperation
+#### @ApiOperation
 
 @ApiOperation is the Swagger annotation for marking up a particular action in an @Api-identified controller (or controller interface).  @ApiOperation includes a brief description (value), a long description (notes), the return type (response), and the wrapper type (responseContainer) if a collection of the return type is what is required (like a blind, indexing GET request).
 
@@ -191,7 +207,7 @@ This is a Swagger annotation that identifies the request mapping *and* helps Swa
  public Response findPetsByStatus(...) { ... }
 ```
 
-### @ApiResponses, @ApiResponse
+#### @ApiResponses, @ApiResponse
 
 This is a Swagger annotation that identifies how return codes are processed.  The list (@ApiResponses) is a collection of each return code and expected response type.
 
@@ -204,7 +220,7 @@ This is a Swagger annotation that identifies how return codes are processed.  Th
         @ApiResponse(code = 200, message = "Error", response = ErrorResponse.class) })
 ```
 
-### @ApiModelProperty
+#### @ApiModelProperty
 
 @ApiModelProperty is a Swagger annotation that details the parameters of a model, just as permissible values or details about the property.
 
@@ -214,13 +230,3 @@ public String getStatus() {
   return status;
 }
 ```
-
-### @JsonProperty
-
-@JsonProperty is a Spring annotation to declare the key for the assocated property value if serialized into JSON.
-
-```java
-@JsonProperty("Msg")
-private String message = null;  // would produce { Msg: null } in JSON
-```
-
