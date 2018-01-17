@@ -23,3 +23,11 @@ public class Application {
 
 }
 ```
+
+## Java-Based Configuration
+
+Spring Boot has a favoritism for Java-Based, annotation configuration, using @Configuration instead of an XML file.  Mostly the class with a `main` method is the primary `@Configuration` class as well, like (above).  You can use `@ImportResources` to pull in an XML.
+
+## Spring Beans and Dependency Injection
+
+Using `@ComponentScan` for finding beans and `@Autowired` for constructor injection is a handy rule-of-thumb for Spring Boot applications. Using @ComponentScan at the top level means all the objects of @Component, @Service, @Repository, etc... beans will be automatically registered as Spring Beans.
