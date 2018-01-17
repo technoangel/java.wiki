@@ -1,5 +1,6 @@
 # Spring Boot Starters
 
+[[Based on work by Baeldung|http://www.baeldung.com/spring-boot-custom-starter]]
 Starters are used in Spring Boot to add new services and functionality to an existing Spring Boot application.
 
 ## AutoConfiguration Classes
