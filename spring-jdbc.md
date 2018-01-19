@@ -25,4 +25,19 @@ The three templates to focus on are in the org.springframework.jdbc.core namespa
   * namedparam.NamedParameterJdbcTemplate
   * simple.SimpleJdbcTemplate
 
+## Spring JDBC Crud Operations
+
+To work with the JDBC in Spring, you'll want the spring-context, spring-beans, and spring-core (just for your application) as well as the following for the database:
+* mysql-connector-jdbc
+* commons-dbcp2
+* spring-jdbc
+
+## DAOs
+
+It is typical for your application to speak to a wrapper around your repository (filesystem, database, web service, etc) instead of reaching out itself.  This is a DAO (Data Access Object) pattern and it's well-tread.  The business logic communicates with the DAO interface, the database communicates with the DAO implementation, and the entire DAO layer (interface + implementation) work to fulfill the contract to both entities.
+
+___Code to interfaces!___
+
+
+
 
