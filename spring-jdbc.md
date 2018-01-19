@@ -36,8 +36,46 @@ To work with the JDBC in Spring, you'll want the spring-context, spring-beans, a
 
 It is typical for your application to speak to a wrapper around your repository (filesystem, database, web service, etc) instead of reaching out itself.  This is a DAO (Data Access Object) pattern and it's well-tread.  The business logic communicates with the DAO interface, the database communicates with the DAO implementation, and the entire DAO layer (interface + implementation) work to fulfill the contract to both entities.
 
+### DAO Interface
+
 ___Code to interfaces!___
 
+For a simple application, your DAO might implement CRUD operations as well as manage the data source connection.  Your interface should describe the typical operations you will perform with your data (open, close, index, create, delete, etc...)
+
+### DAO RowMapper
+
+RowMapper is an implementation for the JdbcTemplate#RowMapper to map rows to objects.  This doesn't really help.  Really, defining a RowMapper means that it can be used by whatever your DAO is to convert from incoming data (row in the database, JSON from the webservice) to business logic (populate fields in your domain model).  This class is co-located with the dao implementation.
+
+```java
+public class OrganizationRowMapper implements RowMapper<Organization> {
+
+        // rs - set of rows returned
+        // rownum - number of rows returned
+	public Organization mapRow(ResultSet rs, int rownum) throws SQLException {
+		Organization org = new Organization();
+		
+		org.setId(rs.getInt("id"));
+		org.setCompanyName(rs.getString("company_name"));
+		org.setYearOfIncorporation(rs.getInt("year_of_incorporation"));
+		org.setPostalCode(rs.getString("postal_code"));
+		org.setEmployeeCount(rs.getInt("employee_count"));
+		org.setSlogan(rs.getString("slogan"));
+		
+		return org;
+	}
+
+}
+```
+
+### DAO Implementation Class
+
+The DAO Implementation class will flesh out the interface by using the Spring JDBC and the defined RowMapper.
+
+The connector is the driver and the model information for connecting to a repository.  In Rails this database connection information was combined into Gems and defined in the `database.yml` file.  We are looking at Connector/J as our MySQL driver.  The Connector/J takes a string for the database location:
+
+`jdbc:mysql://localhost:3306/sakila`
+
+Now make a Spring bean using the org.apache.commons.dbcp2.BasicDataSource that will be wired up to the MySql data source (username, password, driverClassName, and url).  This bean will be used as the reference point to the database.
 
 
 
