@@ -35,7 +35,7 @@ public static void main(String[] args) {
 
 Combine this information with the XML project context:
 
-```java
+```xml
 <beans ...>
   <bean id="ds" class="org.apache.commons.dbcp2.BasicDataSource">
     <property name="username" value="${jdbc.username}"></property>
