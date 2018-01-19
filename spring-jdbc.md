@@ -19,3 +19,10 @@ public List<Organization> listOrganizations() {
   return orgList;
 }
 ```
+
+The three templates to focus on are in the org.springframework.jdbc.core namespace:
+  * JdbcTemplate
+  * namedparam.NamedParameterJdbcTemplate
+  * simple.SimpleJdbcTemplate
+
+
