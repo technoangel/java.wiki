@@ -77,5 +77,14 @@ The connector is the driver and the model information for connecting to a reposi
 
 Now make a Spring bean using the org.apache.commons.dbcp2.BasicDataSource that will be wired up to the MySql data source (username, password, driverClassName, and url).  This bean will be used as the reference point to the database.
 
+## Converting from XML to Annotations
+
+In the example I've been working with, I have 2 beans in XML: a data source bean and a DAO implementation bean.  I  was instructed to remove the DAO implementation bean from the XML and make the application work using annotations.  This is what I did:
+1.  Remove from XML
+*  Comment out the DAO implementation bean from the XML.
+*  Add a <context:component-scan> tag with the base package being the base package of the application: com.lab49.springdemo
+2.  Add annotations
+*  Add a `@Repository` annotation with the name of the bean (`orgDao`) to the DAO implementation class.
+*  Add the `@Autowired` annotation to the setDataSource setter method.  This will enable the DAO implementation bean to have its data source dependency wired when the context is built.
 
 
