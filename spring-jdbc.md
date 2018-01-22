@@ -1,6 +1,6 @@
 # Spring JDBC
 
-Spring JDBC will do many but not all things for the developer.  The developer only has to
+Spring JDBC is a connection made with some database source.  It takes an SQL statement and processes it through the connection, delivering it to the database source.  Spring JDBC will do many but not all things for the developer.  The developer still has to:
 * Define connection parameters
 * Specific SQL commands
 * Declare parameters / provide parameter values
@@ -8,7 +8,9 @@ Spring JDBC will do many but not all things for the developer.  The developer on
 
 Spring JDBC will handle everything else, including open/close connection, execute statement, loop through results (if any), etc.
 
-The Spring JdbcTemplate connects to a database and executes SQL.  It uses the raw API to make boilerplate activity like open/close automatic.  Exception handling becomes more automatic, translated to exceptions in the template package so you don't have to import more specific JDBC RDBMS exception types.
+The Spring JdbcTemplate class connects to a database and executes SQL on the developer's behalf.  It uses the raw API to make boilerplate activity like opening & closing connections automatic.  Exception handling becomes more automatic, translated to exceptions in the template package so you don't have to import more specific JDBC RDBMS exception types.
+
+Also, the RowMapper class maps a row of the database to the (de)serialization of an object.  Each RowMapper is instructed by the developer on how to conduct this (de)serialization.
 
 Spring JDBC also hides connection pools and transaction management from the operation.
 
@@ -34,11 +36,11 @@ To work with the JDBC in Spring, you'll want the spring-context, spring-beans, a
 
 ## DAOs
 
-It is typical for your application to speak to a wrapper around your repository (filesystem, database, web service, etc) instead of reaching out itself.  This is a DAO (Data Access Object) pattern and it's well-tread.  The business logic communicates with the DAO interface, the database communicates with the DAO implementation, and the entire DAO layer (interface + implementation) work to fulfill the contract to both entities.
+It is typical for your application to speak to a wrapper around your repository (filesystem, database, web service, etc) instead of reaching out itself.  This is a DAO (Data Access Object) pattern and it's well-tread.  The business logic communicates with the DAO interface, the database communicates with the DAO implementation, and the entire DAO layer (interface + implementation) works to fulfill the contract to both entities.
 
 ### DAO Interface
 
-___Code to interfaces!___
+_**Code to interfaces!**_
 
 For a simple application, your DAO might implement CRUD operations as well as manage the data source connection.  Your interface should describe the typical operations you will perform with your data (open, close, index, create, delete, etc...)
 
