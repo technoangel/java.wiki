@@ -101,7 +101,7 @@ We can remove named DAO Implementation information from the @Repository annotati
 
 The NamedParameterJdbcTemplate is an improvement over the JdbcTemplate to use parameters with names like placeholders.
 
-Original:
+**Original:**
 ```java
 String sqlQuery = "INSERT INTO organization " +
 		  "(company_name, year_of_incorporation, postal_code, employee_count, slogan) " +
@@ -116,4 +116,13 @@ String sqlQuery = "INSERT INTO organization " +
 		
 		// Update returns how many rows affected.  Create should affect one record
 		return jdbcTemplate.update(sqlQuery, args) == 1;
+```
+
+**Named:**
+```java
+SqlParameterSource beanParams = new BeanPropertySqlParameterSource(org);
+String sqlQuery = "INSERT INTO organization " +
+	          "(company_name, year_of_incorporation, postal_code, employee_count, slogan) " +
+	          "VALUES (:companyName, :yearOfIncorporation, :postalCode, :employeeCount, :slogan)";
+return jdbcTemplate.update(sqlQuery, beanParams) == 1;
 ```
