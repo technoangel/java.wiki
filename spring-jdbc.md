@@ -126,3 +126,25 @@ String sqlQuery = "INSERT INTO organization " +
 	          "VALUES (:companyName, :yearOfIncorporation, :postalCode, :employeeCount, :slogan)";
 return jdbcTemplate.update(sqlQuery, beanParams) == 1;
 ```
+
+Now when using the named parameters, you might need to pass a set of parameters to the source, such as to find a specific row in the database.  This will require the initialization of a `MapSqlParameterSource(mapKey, mapValue)` instance and its use in a `NamedParameterJdbcTemplate#queryForObject(sql, _map_, mapper)` call.
+
+```java
+SqlParameterSource params = new MapSqlParameterSource("ID", id);
+```
+
+So if we want to use a source that corresponds to a bean, the developer can use a BeanPropertySqlParameterSource(bean).  If the developer needs a set of properties to find something, then the use case is to call on MapSqlParameterSource(mapOfProperties).
+
+```java
+// with bean
+public boolean create(Organization org) {
+  SqlParameterSource beanParams = new BeanPropertySqlParameterSource(org);
+  ...
+}
+
+// without bean
+public Organization getOrganization(Integer id) {
+  SqlParameterSource params = new MapSqlParameterSource("ID", id);
+  ...
+}
+```
