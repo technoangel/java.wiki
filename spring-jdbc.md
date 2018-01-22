@@ -89,4 +89,31 @@ In the example I've been working with, I have 2 beans in XML: a data source bean
 *  Add a `@Repository` annotation with the name of the bean (`orgDao`) to the DAO implementation class.
 *  Add the `@Autowired` annotation to the setDataSource setter method.  This will enable the DAO implementation bean to have its data source dependency wired when the context is built.
 
+## Spring JDBC Exception Handling
 
+Spring JDBC does not propagate database errors, but instead the DAO emits its own DataAccessException objects to keep the information about whatever persistence technology is being used away from the business logic, enforcing decoupling.  The exception should be caught in the business logic and not at all in the persistence layer, so handle the exception outside the DAO.
+
+## Using Named Parameters in JDBC Template
+
+__Some of this information will be covered in the [[Spring Concepts|spring concepts]] section.__
+
+We can remove named DAO Implementation information from the @Repository annotation if we plan to implement Autowiring.  When we autowire the implementation, Spring will inject the right beans in the right place.
+
+The NamedParameterJdbcTemplate is an improvement over the JdbcTemplate to use parameters with names like placeholders.
+
+Original:
+```java
+String sqlQuery = "INSERT INTO organization " +
+						  "(company_name, year_of_incorporation, postal_code, employee_count, slogan) " +
+	                      "VALUES (?, ?, ?, ?, ?)";
+		Object[] args = new Object[] {
+				org.getCompanyName(), 
+				org.getYearOfIncorporation(), 
+				org.getPostalCode(), 
+				org.getEmployeeCount(), 
+				org.getSlogan()
+		};
+		
+		// Update returns how many rows affected.  Create should affect one record
+		return jdbcTemplate.update(sqlQuery, args) == 1;
+```
