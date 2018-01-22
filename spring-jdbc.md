@@ -106,16 +106,16 @@ The NamedParameterJdbcTemplate is an improvement over the JdbcTemplate to use pa
 String sqlQuery = "INSERT INTO organization " +
 		  "(company_name, year_of_incorporation, postal_code, employee_count, slogan) " +
 	          "VALUES (?, ?, ?, ?, ?)";
-		Object[] args = new Object[] {
-				org.getCompanyName(), 
-				org.getYearOfIncorporation(), 
-				org.getPostalCode(), 
-				org.getEmployeeCount(), 
-				org.getSlogan()
-		};
+Object[] args = new Object[] {
+                  org.getCompanyName(), 
+                  org.getYearOfIncorporation(), 
+                  org.getPostalCode(), 
+                  org.getEmployeeCount(), 
+                  org.getSlogan()
+};
 		
-		// Update returns how many rows affected.  Create should affect one record
-		return jdbcTemplate.update(sqlQuery, args) == 1;
+// Update returns how many rows affected.  Create should affect one record
+return jdbcTemplate.update(sqlQuery, args) == 1;
 ```
 
 **Named:**
