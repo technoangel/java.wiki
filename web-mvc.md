@@ -30,3 +30,23 @@ public class WebMvcInitialiser implements WebApplicationInitializer {
   }
 }
 ```
+
+### DispatcherServlet
+
+DispatcherServlet is the bit of code that knows the methods to call when a request comes in.  A mapping is registered with the DispatcherServlet to publish itself as part of the Web MVC application.  The line:
+
+```java
+ServletRegistration.Dynamic registration = servletContext.addServlet("dispatcher", new DispatcherServlet(rootContext));
+```
+
+registers the DispatcherServlet with the context.  This is the equivalent of the XML-based configuration:
+
+```xml
+<servlet>
+  <description></description>
+  <display-name>Spring MVC Demo</display-name>
+  <servlet-name>springMvcDemo</servlet-name>
+  <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+  <load-on-startup>1</load-on-startup>
+</servlet>
+```
