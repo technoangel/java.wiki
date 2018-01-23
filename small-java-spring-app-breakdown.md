@@ -40,14 +40,14 @@ import org.springframework.web.servlet.view.UrlBasedViewResolver;
 @EnableWebMvc
 public class WebMvcConfig implements WebMvcConfigurer {
 	
-	@Bean
-	public UrlBasedViewResolver urlBasedViewResolver() {
-		UrlBasedViewResolver resolver = new UrlBasedViewResolver();
-		resolver.setPrefix("/WEB-INF/views/");
-		resolver.setSuffix(".jsp");
-		resolver.setViewClass(JstlView.class);
-		return resolver;
-	}
+  @Bean
+  public UrlBasedViewResolver urlBasedViewResolver() {
+    UrlBasedViewResolver resolver = new UrlBasedViewResolver();
+    resolver.setPrefix("/WEB-INF/views/");
+    resolver.setSuffix(".jsp");
+    resolver.setViewClass(JstlView.class);
+    return resolver;
+  }
 }
 ```
 
@@ -63,3 +63,44 @@ So here we identify that:
 * setting setPrefix and setSuffix - These are used to reduce declarations for the appropriate view needed in the controller.  Identifying "WEB-INF/views/<viewname>.jsp" every time can be prone to errors.
 * JstlView.class - this lets the view resolver know to process the related views as a JavaServerPages Standard Tag Library type, as opposed to Tiles or something else.
 
+### WebMvcInitializer.java
+
+WebMvcInitializer.java implements the WebApplicationInitializer superclass and ties the configuration (above) to the web container context.
+
+```java
+package com.lab49.springdemo.config;
+
+import javax.servlet.ServletContext;
+import javax.servlet.ServletException;
+import javax.servlet.ServletRegistration;
+
+import org.springframework.web.WebApplicationInitializer;
+import org.springframework.web.context.support.AnnotationConfigWebApplicationContext;
+import org.springframework.web.servlet.DispatcherServlet;
+
+public class WebMvcInitialiser implements WebApplicationInitializer {
+
+  @Override
+  public void onStartup(ServletContext servletContext) throws ServletException {
+    AnnotationConfigWebApplicationContext rootContext = new AnnotationConfigWebApplicationContext();
+		
+    rootContext.register(WebMvcConfig.class);
+		
+    ServletRegistration.Dynamic registration = servletContext.addServlet("dispatcher", new DispatcherServlet(rootContext));
+    registration.addMapping("/");
+    registration.setLoadOnStartup(1);
+  }
+}
+```
+
+So here we identify that:
+* No @Configuration - this class exists to wire up configuration and does not provide any bean configuration of its own.
+* ServletContext - this is the way a servlet communicates with a servlet container.  There is one context per web application.
+* AnnotationConfigWebApplicationContext - this class acknowledges that the system is set for annotations to determine web functionality.
+* AnnotationConfigWebApplicationContext#register - this action applies the WebMvcConfig (defined above) to the web application, and so provides all Controller, Service, etc. beans to the web application.
+* ServletRegistration - this is the interface through which servlets can be registered with the web application
+* ServletRegistration.Dynamic - this is the way to register servlets using the servlet's #addServlet method
+* ServletContext#addServlet - tells the servlet container to register a servlet with a certain name and class type to this context.  
+* registration - the handle for accessing the servlet registered with the servlet context...in this case, the DispatcherServlet.
+* addMapping - tell the DispatcherServlet to map requests for a base URL path
+* setLoadOnStartup - Sets the loadOnStartup priority on the Servlet represented by this dynamic ServletRegistration.  If 1, it is available on load.  If negative, the servlet will be available lazily.
