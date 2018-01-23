@@ -87,6 +87,8 @@ public class Application {
 
 Spring Boot has a favoritism for Java-Based, annotation configuration, using @Configuration instead of an XML file.  Mostly the class with a `main` method is the primary `@Configuration` class as well, like (above).  You can use `@ImportResources` to pull in an XML.
 
+Spring can only inject beans into things that are themselves beans.  In the whole "bean is an instance that Spring can handle" heuristic, this makes sense.  The container is the sandbox, and if the Java classes don't become beans, they are ephemeral in the sandbox with no weight or bearing at all.  So your app should be a @Component at the minimum.
+
 ## Spring Beans and Dependency Injection
 
 Using `@ComponentScan` for finding beans and `@Autowired` for constructor injection is a handy rule-of-thumb for Spring Boot applications. Using @ComponentScan at the top level means all the objects of @Component, @Service, @Repository, etc... beans will be automatically registered as Spring Beans.
