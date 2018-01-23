@@ -133,7 +133,7 @@ Now when using the named parameters, you might need to pass a set of parameters 
 SqlParameterSource params = new MapSqlParameterSource("ID", id);
 ```
 
-So if we want to use a source that corresponds to a bean, the developer can use a BeanPropertySqlParameterSource(bean).  If the developer needs a set of properties to find something, then the use case is to call on MapSqlParameterSource(mapOfProperties).
+So if we want to use a source that corresponds to a bean, the developer can use a BeanPropertySqlParameterSource(bean).  If the developer needs a set of properties to find something, then the use case is to call on MapSqlParameterSource(mapOfProperties).  Another way to say this is that if you're using beans, you can autopopulate the mappings with BeanPropertySqlParameterSource.  If you need to manually provide a mapping, you can use MapSqlParameterSource.
 
 ```java
 // with bean
@@ -148,3 +148,6 @@ public Organization getOrganization(Integer id) {
   ...
 }
 ```
+
+If you need the underlying JDBC connection, you can call `NamedParamsJdbcTemplate#getJdbcOperations()` method on the named param instance.
+
