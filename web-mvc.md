@@ -45,8 +45,10 @@ registers the DispatcherServlet with the context.  This is the equivalent of the
 <servlet>
   <description></description>
   <display-name>Spring MVC Demo</display-name>
-  <servlet-name>springMvcDemo</servlet-name>
+  <servlet-name>dispatcher</servlet-name>
   <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
   <load-on-startup>1</load-on-startup>
 </servlet>
 ```
+
+[[Breakdown of a small Spring Java App|small java spring app breakdown]]  
