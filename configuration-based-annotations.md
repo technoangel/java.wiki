@@ -75,6 +75,10 @@ This can be used in conjunction with @Configuration to identify the packages nee
 
 This identifies which file has the properties that need to be implemented by the beans.
 
+### @EnableWebMvc
+
+This is to enable a Web MVC Java Spring configuration.  It is a replacement for <mvc:annotation-driven> tag in XML.
+
 ### @Bean
 
 Identifies a Spring bean.  Just like the <bean.../> tag in the XML file config.
