@@ -65,7 +65,7 @@ public class PropertyConfig {
 
 ### @Configuration
 
-This identifies the class as defining the beans for the container.
+This identifies the class as defining the beans for the container.  This is the powerhouse because this annotation actually authorizes the class to put beans in the container.
 
 ### @ComponentScan
 
