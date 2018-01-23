@@ -1,0 +1,22 @@
+# Spring JNDI
+
+JNDI is Java Naming and Directory Interface.  A naming service or directory service is a map of network resources to network addresses.
+
+JNDI is used to abstract the connection information away from data sources, so in practice your code is portable between servers and data sources.
+
+## Add JNDI to a Tomcat Instance
+
+You need to make a <Resource ... /> tag in the context.xml file for your Tomcat instance.  You can find online some normal properties like u/p, name, url, etc.  You also have to wire up a data source in your Spring Web Configuration (WebMvcConfig.java):
+
+```java
+@Bean
+public DataSource dataSource() {
+  final JndiDataSourceLookup dsLookup = new JndiDataSourceLookup();
+  dsLookup.setResourceRef(true);
+  DataSource dataSource = dsLookup.getDataSource("jdbc/springdb");
+  return dataSource;
+}
+```
+
+You'll use the name of the resource tag as the name of the data source.
+
