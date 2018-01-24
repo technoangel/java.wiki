@@ -8,7 +8,7 @@ JNDI is used to abstract the connection information away from data sources, so i
 
 You need to make a <Resource ... /> tag in the context.xml file for your Tomcat instance.  You can find online some normal properties like u/p, name, url, etc.  
 
-```java
+```xml
 <Resource name="jdbc/springdb" 
   auth="Container" 
   type="javax.sql.DataSource"
