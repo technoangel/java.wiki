@@ -21,7 +21,7 @@ You need to make a <Resource ... /> tag in the context.xml file for your Tomcat 
   url="jdbc:mysql://localhost:3306/spring_db"/>
 ```
 
-**Note**
+**Note: Sometimes you will lose your server.  It seems to be a problem with Eclipse when Tomcat is installed separately.  Normally you can just make a new server and put the JNDI configuration in the context.xml file of the new server.  Every once in a while, however, it's better to delete all existing servers (on the drive, not just in Eclipse) and then spin up a completely new server with a changed config.xml**
 
 You also have to wire up a data source in your Spring Web Configuration (WebMvcConfig.java):
 
