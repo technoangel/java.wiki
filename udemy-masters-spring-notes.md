@@ -18,6 +18,7 @@ We use Maven for our builds because it seems to be how everyone does it.  Maven 
 [[Spring JDBC|spring jdbc]]  
 [[Spring JNDI|spring jndi]]  
 [[Java Server Pages|jsps]]  
+[[Java Logging|java logging]]  
 
 
 
