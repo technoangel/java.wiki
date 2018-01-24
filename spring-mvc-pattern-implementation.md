@@ -99,6 +99,8 @@ Now your requests will have the attributes in their ModelAndView information:
 Welcome! <c:out value="${greeting }"> </c:out>
 ```
 
+**NOTE: For some reason, using a HandlerMapping bean screws up Interceptors.  I will find out why this happened, but for now just note their presence seems to be mutually exclusive.**
+
 ## Controller
 
 The controller activity is called during interceptor calls.  It is responsible for calling services and building a model.
