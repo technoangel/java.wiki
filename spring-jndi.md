@@ -6,7 +6,22 @@ JNDI is used to abstract the connection information away from data sources, so i
 
 ## Add JNDI to a Tomcat Instance
 
-You need to make a <Resource ... /> tag in the context.xml file for your Tomcat instance.  You can find online some normal properties like u/p, name, url, etc.  You also have to wire up a data source in your Spring Web Configuration (WebMvcConfig.java):
+You need to make a <Resource ... /> tag in the context.xml file for your Tomcat instance.  You can find online some normal properties like u/p, name, url, etc.  
+
+```java
+<Resource name="jdbc/springdb" 
+  auth="Container" 
+  type="javax.sql.DataSource"
+  maxActive="100" 
+  maxIdle="30" 
+  maxWait="10000"
+  username="devuser"
+  password="lab49" 
+  driverClassName="com.mysql.cj.jdbc.Driver"
+  url="jdbc:mysql://localhost:3306/spring_db"/>
+```
+
+You also have to wire up a data source in your Spring Web Configuration (WebMvcConfig.java):
 
 ```java
 @Bean
