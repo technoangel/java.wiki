@@ -52,7 +52,7 @@ In the above interface:
 
 ## Handler Interceptors
 
-Handler Interceptors seem like very formalized versions of before and after filters.  All interceptors implement the HandlerInterceptor interface.
+Handler Interceptors seem like very formalized versions of before and after filters.  All interceptors implement the HandlerInterceptor interface and they are wired to Spring as @Service.
 
 ```java
 public interface HandlerInterceptor {
