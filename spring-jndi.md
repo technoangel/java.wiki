@@ -21,6 +21,8 @@ You need to make a <Resource ... /> tag in the context.xml file for your Tomcat 
   url="jdbc:mysql://localhost:3306/spring_db"/>
 ```
 
+**Note**
+
 You also have to wire up a data source in your Spring Web Configuration (WebMvcConfig.java):
 
 ```java
