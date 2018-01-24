@@ -10,6 +10,28 @@ Spring Handlers and Handler Methods take the actual request.  All controllers ar
 
 It used to be that controller and method were selected in separate steps.  Now (starting in 3.1) they are selected together in a single step.
 
+```java
+@Bean
+public RequestMappingHandlerMapping requestMappingHandlerMapping() {
+  RequestMappingHandlerMapping rmhm = new RequestMappingHandlerMapping();
+  rmhm.setUseSuffixPatternMatch(true);
+  rmhm.setUseTrailingSlashMatch(true);
+  return rmhm;
+}
+```
+
+This example code is in the WebMvcConfig.java file and would be wired in using an initializer.  The code is a sibling to declaring your JNDI data source and your View Resolver.
+
+Similarly, you can override the configuration's default home page by putting code into the overridden #addViewControllers method.
+
+```java
+@Override
+public void addViewControllers(ViewControllerRegistry registry) {
+  registry.addViewController("/").setViewName("home");
+  WebMvcConfigurer.super.addViewControllers(registry);
+}
+```
+
 ## Handler Adapter
 
 Once the Handler Mapper has determined what handler should be used to process a request, the DispatcherServlet then calls a Handler Adapter (code implementing the HandlerAdapter interface), which invokes a Handler Execution chain, consisting of a Handler and Handler Interceptors (pre-handle, post-handle, after-completion callbacks).  pre-handler deals with pre-processing, post-handler deals with post-processing, and after-completion handles any cleanup.  Call to the controller falls between pre- and post-handler callbacks.
