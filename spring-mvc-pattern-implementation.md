@@ -50,9 +50,23 @@ In the above interface:
 * supports - used to check if a particular handler instance (like a controller) is supported.  This is always called before calling #handle
 * handle - begins the Handler Execution Chain, handling a particular HTTP request.  This returns a ModelAndView object, combining them into a single API.
 
+## Handler Interceptors
+
+Handler Interceptors seem like very formalized versions of before and after filters.  All interceptors implement the HandlerInterceptor interface.
+
+```java
+public interface HandlerInterceptor {
+  boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception;
+  void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler, ModelAndView modelAndView) throws Exception;
+  void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception exception) throws Exception;
+}
+```
+
+The use cases are very similar to the before and after filters, and include:
+* Add an avatar
+* Gather statistics and add to request
+* Add user-specified properties to view
+
 ## Controller
 
 The controller activity is called during interceptor calls.  It is responsible for calling services and building a model.
-
-
-
