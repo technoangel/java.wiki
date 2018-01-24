@@ -67,6 +67,38 @@ The use cases are very similar to the before and after filters, and include:
 * Gather statistics and add to request
 * Add user-specified properties to view
 
+You attach interceptors in the Configuration class/XML file.  If working with a Configuration class, you'll create a new class inheriting from HandlerInterceptorAdapter:
+
+```java
+public class HeaderInterceptor extends HandlerInterceptorAdapter {
+
+  @Override
+  public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+    request.setAttribute("greeting", "We hope you have a scary and fun-filled Halloween");
+    String location = request.getParameter("locationName");
+    if(location != null) {
+      request.setAttribute("locationName", location);
+    }
+    return true;
+  }
+}
+```
+
+Then override #addInterceptors in your Configuration, adding a new instance of your inherited class:
+
+```java
+@Override
+public void addInterceptors(InterceptorRegistry registry) {
+  registry.addInterceptor(new HeaderInterceptor());
+}
+```
+
+Now your requests will have the attributes in their ModelAndView information:
+
+```jsp
+Welcome! <c:out value="${greeting }"> </c:out>
+```
+
 ## Controller
 
 The controller activity is called during interceptor calls.  It is responsible for calling services and building a model.
