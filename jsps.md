@@ -16,3 +16,4 @@ You can get the base URL inside a JSP by using `pageContext.request.contextPath`
 ```
 
 `pageContext` is an implicit object in Spring that has all the information related to the page.  The request information is stored in the `request` method.  Finally the `contextPath` is the place the user contacted.
+
