@@ -104,3 +104,5 @@ Welcome! <c:out value="${greeting }"> </c:out>
 ## Controller
 
 The controller activity is called during interceptor calls.  It is responsible for calling services and building a model.
+
+[[Request Params and Request Mapping|request mapping and request params]]  
