@@ -5,3 +5,4 @@
 [[Common libraries used in Spring|spring common libraries]]  
 [[Spring Structure|spring structure]]  
 [[Spring Boot|spring boot]]  
+[[Spring Test Application|spring test application]]  
