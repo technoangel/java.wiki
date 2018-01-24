@@ -52,7 +52,7 @@ In the above interface:
 
 ## Handler Interceptors
 
-Handler Interceptors seem like very formalized versions of before and after filters.  All interceptors implement the HandlerInterceptor interface and they are wired to Spring as @Service.
+Handler Interceptors seem like very formalized versions of before and after filters.  All interceptors implement the HandlerInterceptor interface and they are wired to Spring as @Service.  Interceptors can be restricted to only working on certain pages by using the `#addPathPatterns` method (the argument being the string representation of the URI path pattern).
 
 ```java
 public interface HandlerInterceptor {
