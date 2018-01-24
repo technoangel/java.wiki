@@ -2,7 +2,7 @@
 
 JNDI is Java Naming and Directory Interface.  A naming service or directory service is a map of network resources to network addresses.
 
-JNDI is used to abstract the connection information away from data sources, so in practice your code is portable between servers and data sources.
+JNDI is used to abstract the connection information away from data sources, so in practice your code is portable between servers and data sources.  With JNDI, you configure the data source into the Tomcat instance, then the application connects to the Tomcat instance and requests connection information (as a value) from a particular name (as a key).
 
 ## Add JNDI to a Tomcat Instance
 
