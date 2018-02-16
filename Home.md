@@ -1,3 +1,4 @@
 Welcome to the java wiki!
 
-[[Spring|spring]]
+[[Spring|spring]]  
+[[Gradle|gradle]]
